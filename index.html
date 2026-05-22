@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Canvas Confetti Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* Custom Keyframes for a playful gift box wiggle */
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-8deg) scale(1.05); }
+            75% { transform: rotate(8deg) scale(1.05); }
+        }
+        .animate-wiggle {
+            animation: wiggle 1.2s ease-in-out infinite;
+        }
+        /* Custom smooth fade-in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-black text-amber-100 font-sans min-h-screen flex flex-col items-center justify-center overflow-x-hidden selection:bg-amber-500 selection:text-black">
+
+    <!-- STAGE 1: THE GIFT BOX (Intro Overlay) -->
+    <div id="gift-overlay" class="fixed inset-0 z-50 bg-neutral-950 flex flex-col items-center justify-center transition-all duration-1000 ease-in-out">
+        <div class="text-center p-6">
+            <h2 class="text-amber-400 font-serif text-2xl md:text-3xl tracking-widest uppercase mb-12 animate-pulse">
+                A Special Delivery For You
+            </h2>
+            
+            <!-- Interactive Gift Box -->
+            <button id="gift-button" class="group focus:outline-none cursor-pointer">
+                <div class="w-40 h-40 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg shadow-[0_0_50px_rgba(245,158,11,0.3)] relative animate-wiggle group-hover:scale-110 transition-transform duration-300">
+                    <!-- Vertical Ribbon -->
+                    <div class="absolute left-1/2 top-0 bottom-0 w-8 bg-neutral-900 transform -translate-x-1/2"></div>
+                    <!-- Horizontal Ribbon -->
+                    <div class="absolute top-1/2 left-0 right-0 h-8 bg-neutral-900 transform -translate-y-1/2"></div>
+                    <!-- Box Bow -->
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 flex space-x-1">
+                        <div class="w-8 h-8 bg-amber-500 rounded-full border-4 border-neutral-900"></div>
+                        <div class="w-8 h-8 bg-amber-500 rounded-full border-4 border-neutral-900"></div>
+                    </div>
+                </div>
+            </button>
+            
+            <p class="text-neutral-500 text-sm mt-12 tracking-wider uppercase">Click to open</p>
+        </div>
+    </div>
+
+    <!-- STAGE 2: THE MAIN CONTENT (Hidden until clicked) -->
+    <main id="main-content" class="hidden w-full max-w-4xl px-4 py-16 md:py-24 space-y-24">
+        
+        <!-- Header -->
+        <header class="text-center space-y-4">
+            <h1 class="text-5xl md:text-7xl font-serif font-bold tracking-tight bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">
+                Happy Birthday!
+            </h1>
+            <p class="text-neutral-400 tracking-widest uppercase text-sm md:text-base">Cheers to another incredible year</p>
+            
+            <!-- Mini celebratory button just in case they want more confetti later -->
+            <div class="pt-4">
+                <button id="re-confetti" class="px-5 py-2 border border-amber-500/30 rounded-full text-xs uppercase tracking-widest text-amber-400 hover:bg-amber-500 hover:text-black transition-all duration-300 cursor-pointer">
+                    🎉 you do spark joy ( only on monday mornings)
+                </button>
+            </div>
+        </header>
+
+        <!-- Photo Gallery Section -->
+        <section class="fade-in space-y-6">
+            <h3 class="text-center font-serif text-xl text-amber-400/80 tracking-wide">Moments & Memories</h3>
+            
+            <!-- Grid Layout (Replace image URLs with your own) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 h-64 shadow-lg group">
+                    <img src="images/WhatsApp Image 2026-05-22 at 12.05.53.jpeg?w=600" alt="Memory 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 h-64 shadow-lg group md:scale-105">
+                    <img src="images/WhatsApp Image 2026-05-22 at 12.05.54.jpeg" alt="Memory 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                </div>
+                <div class="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 h-64 shadow-lg group">
+                    <img src="images/WhatsApp Image 2026-05-22 at 12.08.46.jpeg" alt="Memory 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                </div>
+            </div>
+        </section>
+
+        <!-- Heartfelt Letter Section -->
+        <section class="fade-in max-w-2xl mx-auto bg-gradient-to-b from-neutral-900 to-neutral-950 border border-neutral-800 p-8 md:p-12 rounded-2xl shadow-2xl relative">
+            <!-- Decorative Gold Corner Accents -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-amber-500/40 rounded-tl-lg"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-amber-500/40 rounded-tr-lg"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-amber-500/40 rounded-bl-lg"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-amber-500/40 rounded-br-lg"></div>
+
+            <article class="prose prose-invert max-w-none space-y-6 text-neutral-300 leading-relaxed font-light">
+                <p class="font-serif text-lg text-amber-300 mb-4">Abbey!!</p>
+                
+                <p>
+                    For the times you’ve made me feel appreciated, frustrated 😩 ( because how else do we work?), cared for, insane 😂.. for the unlimited yapping, story telling, ranting, for keeping some of my secrets 😉, sitting in some of my mess, I’m honestly out of words to properly express how I’m  thankful for you. Wishing you a year of growth, MONEY, softness, but mostly , gentle reminders that your existence is something im sure time itself celebrates. Ebisigadde check your MM😂😂. 
+Happy birthday 🥳.  
+Bambi, okadiye.
+                </p>
+                
+                <p>
+                    Soo, this stays online for as long as you want it to. 
+                </p>
+                
+                <p class="pt-6 font-serif text-right text-amber-300">Darvin</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-neutral-600 tracking-wider pt-8">
+            made with plenty love, some sprinkle of chilli, and that thing you like to do with your tongue.
+        </footer>
+    </main>
+
+    <!-- JAVASCRIPT FOR LOGIC & EFFECTS -->
+    <script>
+        const giftButton = document.getElementById('gift-button');
+        const giftOverlay = document.getElementById('gift-overlay');
+        const mainContent = document.getElementById('main-content');
+        const reConfettiBtn = document.getElementById('re-confetti');
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        // Professional Confetti Explosion Config
+        function fireConfetti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            // Custom gold/silver color palette for the theme
+            const colors = ['#fbbf24', '#f59e0b', '#d97706', '#ffffff', '#e5e5e5'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Trigger Reveal & Explosion
+        giftButton.addEventListener('click', () => {
+            // 1. Fade out overlay smoothly
+            giftOverlay.classList.add('opacity-0', 'pointer-events-none');
+            
+            // 2. Unhide main layout
+            mainContent.classList.remove('hidden');
+            
+            // 3. Fire the massive confetti show
+            setTimeout(() => {
+                fireConfetti();
+                // Remove overlay completely from DOM layout after transition finishes
+                giftOverlay.style.display = 'none';
+                
+                // 4. Trigger progressive scroll fade-ins
+                fadeElements.forEach(el => el.classList.add('visible'));
+            }, 600);
+        });
+
+        // Re-fire confetti on button click
+        reConfettiBtn.addEventListener('click', fireConfetti);
+    </script>
+</body>
+</html>
